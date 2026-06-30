@@ -18,10 +18,11 @@ extends Camera3D
 
 
 # _ready runs once when the camera appears. If nobody told us what to follow,
-# we go looking for whoever is in the "player" group (that's the dinosaur).
+# we grab the first creature we can find. Normally the CharacterSwitcher sets
+# this for us and changes it whenever the player switches dinosaurs.
 func _ready() -> void:
 	if target == null:
-		target = get_tree().get_first_node_in_group("player")
+		target = get_tree().get_first_node_in_group("creatures")
 
 
 # _process runs once every drawn frame. Camera movement lives here so the

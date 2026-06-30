@@ -34,7 +34,8 @@ If it says the engine is missing, download it once with:
 ./tools/get-godot.sh
 ```
 
-**Controls:** `W A S D` to move, hold `Shift` to run, `Space` to jump.
+**Controls:** `W A S D` to move, hold `Shift` to run, `Space` to jump,
+`Tab` to **switch which dinosaur you're playing** (try the giant Brachiosaurus!).
 
 ---
 
@@ -78,11 +79,15 @@ RoadofTitans/
 ├── play.sh              ← run the game
 ├── icon.svg             ← the little game icon
 ├── scenes/              ← the "things" in our game, saved as files
-│   ├── Main.tscn        ← the world: ground, sky, sun, camera, dinosaur
-│   └── Dinosaur.tscn    ← the dinosaur, built from simple blocks
+│   ├── Main.tscn        ← the world: ground, sky, sun, camera, dinosaurs, HUD
+│   ├── Dinosaur.tscn    ← the player theropod (T-rex/raptor shape)
+│   └── Brachiosaurus.tscn ← the giant long-necked sauropod
 ├── scripts/             ← the code that makes things move and think
-│   ├── Dinosaur.gd      ← reads the keyboard and moves the dinosaur
-│   └── CameraRig.gd     ← the camera that smoothly follows the dinosaur
+│   ├── Dinosaur.gd      ← steers a dinosaur with the keyboard (used by both)
+│   ├── DinoAnimator.gd  ← walk/idle animation for the theropod
+│   ├── BrachiosaurusAnimator.gd ← walk/idle animation for the sauropod
+│   ├── CharacterSwitcher.gd ← Tab to switch which dinosaur you control
+│   └── CameraRig.gd     ← the camera that smoothly follows your dinosaur
 ├── lessons/             ← the learning guides (read these!)
 └── tools/               ← the Godot engine + a script to download it
 ```

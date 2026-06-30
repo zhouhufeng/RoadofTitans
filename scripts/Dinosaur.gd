@@ -19,13 +19,23 @@ extends CharacterBody3D
 @export var jump_strength: float = 8.0
 ## How strongly gravity pulls the dinosaur back down to the ground.
 @export var gravity: float = 22.0
+## Is the human player steering THIS dinosaur right now? The CharacterSwitcher
+## turns this on for one dinosaur at a time. A dinosaur that isn't controlled
+## simply stands still (and breathes, thanks to its animator).
+@export var controlled: bool = false
+
+## How the follow-camera should sit behind THIS dinosaur. Big dinosaurs need
+## the camera further back and aimed higher. The CharacterSwitcher reads these
+## and tells the camera whenever you switch.
+@export var camera_offset: Vector3 = Vector3(0.0, 5.5, 9.0)
+@export var camera_look_height: float = 1.5
 
 
 # _ready runs once, right when the dinosaur appears in the game.
 func _ready() -> void:
-	# Tell the rest of the game "I am the player!" The camera looks for
-	# whoever is in the "player" group so it knows what to follow.
-	add_to_group("player")
+	# Join the "creatures" group so the CharacterSwitcher can find every
+	# dinosaur and let the player hop between them.
+	add_to_group("creatures")
 
 
 # _physics_process runs many times per second, at a steady pace. It is the
@@ -35,8 +45,12 @@ func _physics_process(delta: float) -> void:
 	# --- 1. Which way does the player want to go? ---
 	# get_vector reads the four movement keys and gives us a little arrow.
 	# Left/right becomes the X part; forward/back becomes the Y part.
-	var input_dir: Vector2 = Input.get_vector(
-		"move_left", "move_right", "move_forward", "move_back")
+	# We only read the keys if the player is steering THIS dinosaur; otherwise
+	# it gets a zero arrow and stands still.
+	var input_dir: Vector2 = Vector2.ZERO
+	if controlled:
+		input_dir = Input.get_vector(
+			"move_left", "move_right", "move_forward", "move_back")
 	# Lay that flat arrow onto the ground. In 3D, X is sideways and
 	# Z is forward/back. (Y points up, but walking doesn't change height.)
 	var direction: Vector3 = Vector3(input_dir.x, 0.0, input_dir.y)
@@ -53,8 +67,8 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		# Standing on the ground: stop falling.
 		velocity.y = 0.0
-		# Jump only when our feet are on the ground.
-		if Input.is_action_just_pressed("jump"):
+		# Jump only when our feet are on the ground (and we're being steered).
+		if controlled and Input.is_action_just_pressed("jump"):
 			velocity.y = jump_strength
 	else:
 		# In the air: gravity tugs us downward a bit more every frame.
