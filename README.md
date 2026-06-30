@@ -45,8 +45,8 @@ We build the game in stages. Each one is a real, playable step forward.
 | # | Milestone | What you'll learn | Status |
 |---|-----------|-------------------|--------|
 | 1 | **Your first dinosaur** — walk, run & jump around a world | Scenes, nodes, input, movement, cameras | ✅ Done |
-| 2 | Make it look alive — a real dino model & walk animation | Meshes, materials, animation | ⬜ Next |
-| 3 | A real world — hills, trees, water, an island | Terrain, level design | ⬜ |
+| 2 | **Make it look alive** — striding legs, swishing tail, breathing | Procedural animation, sine waves, pivots | ✅ Done |
+| 3 | A real world — hills, trees, water, an island | Terrain, level design | ⬜ Next |
 | 4 | Survival! — hunger & thirst bars, eating, drinking | Game state, UI, timers | ⬜ |
 | 5 | Grow up — start small, grow into a giant | Variables, scaling, save data | ⬜ |
 | 6 | Other creatures — plant-eaters & hunters with simple AI | AI behavior, navigation | ⬜ |
@@ -62,6 +62,7 @@ We build the game in stages. Each one is a real, playable step forward.
 Step-by-step guides live in the [`lessons/`](lessons/) folder. Start here:
 
 - **[Lesson 1 — Your First Dinosaur](lessons/01-your-first-dinosaur.md)**
+- **[Lesson 2 — Make It Look Alive](lessons/02-make-it-look-alive.md)**
 
 Each lesson explains what we built, *why* it works, and gives you little
 challenges to try. The best way to learn is to **change a number, press Play,

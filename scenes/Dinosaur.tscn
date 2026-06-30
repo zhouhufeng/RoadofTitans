@@ -1,74 +1,326 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://scripts/Dinosaur.gd" id="1_dino"]
+[ext_resource type="Script" path="res://scripts/DinoAnimator.gd" id="2_anim"]
 
 [sub_resource type="CapsuleShape3D" id="Shape"]
-radius = 0.7
-height = 2.2
+radius = 0.55
+height = 2.0
 
-[sub_resource type="StandardMaterial3D" id="MatBody"]
-albedo_color = Color(0.36, 0.5, 0.27, 1)
+[sub_resource type="CapsuleMesh" id="Cap_1"]
+radius = 0.45
+height = 1.22801
+
+[sub_resource type="StandardMaterial3D" id="Mat_body"]
+albedo_color = Color(0.33, 0.4, 0.23, 1)
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="Cap_2"]
+radius = 0.34
+height = 0.85376
+
+[sub_resource type="StandardMaterial3D" id="Mat_belly"]
+albedo_color = Color(0.6, 0.56, 0.39, 1)
 roughness = 0.9
 
-[sub_resource type="StandardMaterial3D" id="MatEye"]
-albedo_color = Color(0.05, 0.05, 0.05, 1)
+[sub_resource type="CapsuleMesh" id="Cap_3"]
+radius = 0.22
+height = 0.60208
 
-[sub_resource type="BoxMesh" id="MeshBody"]
-size = Vector3(1.2, 1.1, 2.2)
+[sub_resource type="BoxMesh" id="Box_4"]
+size = Vector3(0.42, 0.42, 0.78)
 
-[sub_resource type="BoxMesh" id="MeshHead"]
-size = Vector3(0.75, 0.7, 0.9)
+[sub_resource type="BoxMesh" id="Box_5"]
+size = Vector3(0.32, 0.3, 0.3)
 
-[sub_resource type="BoxMesh" id="MeshTail"]
-size = Vector3(0.5, 0.5, 1.8)
+[sub_resource type="BoxMesh" id="Box_6"]
+size = Vector3(0.34, 0.12, 0.66)
 
-[sub_resource type="BoxMesh" id="MeshLeg"]
-size = Vector3(0.4, 1.0, 0.5)
+[sub_resource type="BoxMesh" id="Box_7"]
+size = Vector3(0.28, 0.05, 0.42)
 
-[sub_resource type="SphereMesh" id="MeshEye"]
+[sub_resource type="StandardMaterial3D" id="Mat_tooth"]
+albedo_color = Color(0.88, 0.86, 0.78, 1)
+roughness = 0.5
+
+[sub_resource type="SphereMesh" id="Sph_8"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_eye"]
+albedo_color = Color(0.04, 0.04, 0.04, 1)
+roughness = 0.25
+
+[sub_resource type="SphereMesh" id="Sph_9"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxMesh" id="Box_10"]
+size = Vector3(0.18, 0.07, 0.32)
+
+[sub_resource type="BoxMesh" id="Box_11"]
+size = Vector3(0.18, 0.07, 0.32)
+
+[sub_resource type="CapsuleMesh" id="Cap_12"]
+radius = 0.33
+height = 0.71589
+
+[sub_resource type="CapsuleMesh" id="Cap_13"]
+radius = 0.22
+height = 0.62642
+
+[sub_resource type="CapsuleMesh" id="Cap_14"]
 radius = 0.12
-height = 0.24
+height = 0.58694
+
+[sub_resource type="CapsuleMesh" id="Cap_15"]
+radius = 0.08
+height = 0.31623
+
+[sub_resource type="CapsuleMesh" id="Cap_16"]
+radius = 0.06
+height = 0.22891
+
+[sub_resource type="BoxMesh" id="Box_17"]
+size = Vector3(0.04, 0.04, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="Mat_claw"]
+albedo_color = Color(0.12, 0.1, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="Cap_18"]
+radius = 0.08
+height = 0.31623
+
+[sub_resource type="CapsuleMesh" id="Cap_19"]
+radius = 0.06
+height = 0.22891
+
+[sub_resource type="BoxMesh" id="Box_20"]
+size = Vector3(0.04, 0.04, 0.12)
+
+[sub_resource type="CapsuleMesh" id="Cap_21"]
+radius = 0.19
+height = 0.5985
+
+[sub_resource type="CapsuleMesh" id="Cap_22"]
+radius = 0.13
+height = 0.44989
+
+[sub_resource type="BoxMesh" id="Box_23"]
+size = Vector3(0.22, 0.12, 0.6)
+
+[sub_resource type="BoxMesh" id="Box_24"]
+size = Vector3(0.05, 0.05, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_25"]
+size = Vector3(0.05, 0.05, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_26"]
+size = Vector3(0.05, 0.05, 0.16)
+
+[sub_resource type="CapsuleMesh" id="Cap_27"]
+radius = 0.19
+height = 0.5985
+
+[sub_resource type="CapsuleMesh" id="Cap_28"]
+radius = 0.13
+height = 0.44989
+
+[sub_resource type="BoxMesh" id="Box_29"]
+size = Vector3(0.22, 0.12, 0.6)
+
+[sub_resource type="BoxMesh" id="Box_30"]
+size = Vector3(0.05, 0.05, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_31"]
+size = Vector3(0.05, 0.05, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_32"]
+size = Vector3(0.05, 0.05, 0.16)
 
 [node name="Dinosaur" type="CharacterBody3D"]
 script = ExtResource("1_dino")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.1)
 shape = SubResource("Shape")
 
 [node name="Model" type="Node3D" parent="."]
+script = ExtResource("2_anim")
 
-[node name="Body" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.1)
-mesh = SubResource("MeshBody")
-surface_material_override/0 = SubResource("MatBody")
+[node name="Body" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.15)
 
-[node name="Head" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -1.2)
-mesh = SubResource("MeshHead")
-surface_material_override/0 = SubResource("MatBody")
+[node name="HeadPivot" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.65)
 
-[node name="Tail" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 1.6)
-mesh = SubResource("MeshTail")
-surface_material_override/0 = SubResource("MatBody")
+[node name="TailPivot" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0.6)
 
-[node name="LegLeft" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.5, 0.2)
-mesh = SubResource("MeshLeg")
-surface_material_override/0 = SubResource("MatBody")
+[node name="HipLeft" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 1.05, 0.45)
 
-[node name="LegRight" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.5, 0.2)
-mesh = SubResource("MeshLeg")
-surface_material_override/0 = SubResource("MatBody")
+[node name="HipRight" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 1.05, 0.45)
 
-[node name="EyeLeft" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 2.05, -1.55)
-mesh = SubResource("MeshEye")
-surface_material_override/0 = SubResource("MatEye")
+[node name="Torso" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(0, 0, -1, -0.99348, -0.11401, -0, -0.11401, 0.99348, 0, 0, 0, -0.04)
+mesh = SubResource("Cap_1")
+surface_material_override/0 = SubResource("Mat_body")
 
-[node name="EyeRight" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 2.05, -1.55)
-mesh = SubResource("MeshEye")
-surface_material_override/0 = SubResource("MatEye")
+[node name="Belly" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(0, 0, -1, -0.9956, -0.0937, -0, -0.0937, 0.9956, 0, 0, -0.17, -0.075)
+mesh = SubResource("Cap_2")
+surface_material_override/0 = SubResource("Mat_belly")
+
+[node name="Neck" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(-1, 0, -0, 0, 0.66436, -0.74741, 0, -0.74741, -0.66436, 0, 0.2, -0.225)
+mesh = SubResource("Cap_3")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Head" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.99027, 0.13917, 0, -0.13917, 0.99027, 0, 0.46, -0.68)
+mesh = SubResource("Box_4")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Snout" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.99027, 0.13917, 0, -0.13917, 0.99027, 0, 0.4, -1)
+mesh = SubResource("Box_5")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Jaw" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, -0.75)
+mesh = SubResource("Box_6")
+surface_material_override/0 = SubResource("Mat_belly")
+
+[node name="Teeth" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, -0.9)
+mesh = SubResource("Box_7")
+surface_material_override/0 = SubResource("Mat_tooth")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.58, -0.52)
+mesh = SubResource("Sph_8")
+surface_material_override/0 = SubResource("Mat_eye")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.58, -0.52)
+mesh = SubResource("Sph_9")
+surface_material_override/0 = SubResource("Mat_eye")
+
+[node name="BrowLeft" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.99027, 0.13917, 0, -0.13917, 0.99027, -0.19, 0.68, -0.54)
+mesh = SubResource("Box_10")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="BrowRight" type="MeshInstance3D" parent="Model/Body/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.99027, 0.13917, 0, -0.13917, 0.99027, 0.19, 0.68, -0.54)
+mesh = SubResource("Box_11")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Tail1" type="MeshInstance3D" parent="Model/Body/TailPivot"]
+transform = Transform3D(0, 0, -1, -0.9778, -0.20953, -0, -0.20953, 0.9778, 0, 0, -0.075, 0.35)
+mesh = SubResource("Cap_12")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Tail2" type="MeshInstance3D" parent="Model/Body/TailPivot"]
+transform = Transform3D(0, 0, -1, -0.95783, -0.28735, -0, -0.28735, 0.95783, 0, 0, -0.24, 1)
+mesh = SubResource("Cap_13")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Tail3" type="MeshInstance3D" parent="Model/Body/TailPivot"]
+transform = Transform3D(0, 0, -1, -0.97114, -0.23852, -0, -0.23852, 0.97114, 0, 0, -0.4, 1.585)
+mesh = SubResource("Cap_14")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="ArmUpperLeft" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(0.92308, -0.31623, 0.21893, -0.38462, -0.75895, 0.52542, 0, -0.56921, -0.82219, -0.37, 0.03, -0.66)
+mesh = SubResource("Cap_15")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="ArmForeLeft" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(0.98995, -0.08737, 0.1112, -0.14142, -0.61159, 0.77843, 0, -0.78633, -0.6178, -0.43, -0.16, -0.84)
+mesh = SubResource("Cap_16")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="ClawLeft" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, -0.25, -1.01)
+mesh = SubResource("Box_17")
+surface_material_override/0 = SubResource("Mat_claw")
+
+[node name="ArmUpperRight" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(0.92308, 0.31623, -0.21893, 0.38462, -0.75895, 0.52542, -0, -0.56921, -0.82219, 0.37, 0.03, -0.66)
+mesh = SubResource("Cap_18")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="ArmForeRight" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(0.98995, 0.08737, -0.1112, 0.14142, -0.61159, 0.77843, -0, -0.78633, -0.6178, 0.43, -0.16, -0.84)
+mesh = SubResource("Cap_19")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="ClawRight" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -0.25, -1.01)
+mesh = SubResource("Box_20")
+surface_material_override/0 = SubResource("Mat_claw")
+
+[node name="Thigh" type="MeshInstance3D" parent="Model/HipLeft"]
+transform = Transform3D(0.9991, -0.03342, 0.02628, -0.04251, -0.7853, 0.61766, 0, -0.61821, -0.78601, -0.01, -0.235, -0.185)
+mesh = SubResource("Cap_21")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Shin" type="MeshInstance3D" parent="Model/HipLeft"]
+transform = Transform3D(0.99862, 0.04446, 0.02804, 0.05256, -0.84465, -0.53273, -0, 0.53347, -0.84582, -0.01, -0.66, -0.25)
+mesh = SubResource("Cap_22")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Foot" type="MeshInstance3D" parent="Model/HipLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99, -0.41)
+mesh = SubResource("Box_23")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Toe0" type="MeshInstance3D" parent="Model/HipLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -1.01, -0.75)
+mesh = SubResource("Box_24")
+surface_material_override/0 = SubResource("Mat_claw")
+
+[node name="Toe1" type="MeshInstance3D" parent="Model/HipLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01, -0.75)
+mesh = SubResource("Box_25")
+surface_material_override/0 = SubResource("Mat_claw")
+
+[node name="Toe2" type="MeshInstance3D" parent="Model/HipLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, -1.01, -0.75)
+mesh = SubResource("Box_26")
+surface_material_override/0 = SubResource("Mat_claw")
+
+[node name="Thigh" type="MeshInstance3D" parent="Model/HipRight"]
+transform = Transform3D(0.9991, 0.03342, -0.02628, 0.04251, -0.7853, 0.61766, -0, -0.61821, -0.78601, 0.01, -0.235, -0.185)
+mesh = SubResource("Cap_27")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Shin" type="MeshInstance3D" parent="Model/HipRight"]
+transform = Transform3D(0.99862, -0.04446, -0.02804, -0.05256, -0.84465, -0.53273, 0, 0.53347, -0.84582, 0.01, -0.66, -0.25)
+mesh = SubResource("Cap_28")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Foot" type="MeshInstance3D" parent="Model/HipRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.99, -0.41)
+mesh = SubResource("Box_29")
+surface_material_override/0 = SubResource("Mat_body")
+
+[node name="Toe0" type="MeshInstance3D" parent="Model/HipRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -1.01, -0.75)
+mesh = SubResource("Box_30")
+surface_material_override/0 = SubResource("Mat_claw")
+
+[node name="Toe1" type="MeshInstance3D" parent="Model/HipRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.01, -0.75)
+mesh = SubResource("Box_31")
+surface_material_override/0 = SubResource("Mat_claw")
+
+[node name="Toe2" type="MeshInstance3D" parent="Model/HipRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, -1.01, -0.75)
+mesh = SubResource("Box_32")
+surface_material_override/0 = SubResource("Mat_claw")
+
