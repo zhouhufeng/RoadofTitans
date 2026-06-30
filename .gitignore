@@ -1,0 +1,15 @@
+# Godot 4 editor cache and re-importable files (rebuilt automatically).
+.godot/
+
+# Exported game builds.
+/build/
+/export/
+
+# The Godot engine binary itself — it is big (~140 MB) and everyone
+# downloads their own copy. See README.md and tools/get-godot.sh.
+/tools/godot
+/tools/*.zip
+
+# OS / editor junk
+.DS_Store
+*~
