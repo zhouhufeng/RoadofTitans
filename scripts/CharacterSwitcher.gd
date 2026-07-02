@@ -29,11 +29,14 @@ func _ready() -> void:
 	_set_active(0)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+# We use _input (not _unhandled_input) so the Tab press reaches us before
+# Godot's built-in menu navigation can swallow it.
+func _input(event: InputEvent) -> void:
 	# When the switch key is pressed, move on to the next dinosaur (and wrap
 	# back to the first after the last one).
 	if event.is_action_pressed("switch"):
 		_set_active(_active + 1)
+		get_viewport().set_input_as_handled()
 
 
 func _set_active(index: int) -> void:

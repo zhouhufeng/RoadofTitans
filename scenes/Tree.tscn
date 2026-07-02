@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="CylinderMesh" id="Trunk"]
+top_radius = 0.16
+bottom_radius = 0.26
+height = 2.0
+
+[sub_resource type="StandardMaterial3D" id="Bark"]
+albedo_color = Color(0.36, 0.26, 0.16, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Leaves"]
+top_radius = 0.0
+bottom_radius = 1.5
+height = 3.4
+
+[sub_resource type="StandardMaterial3D" id="Green"]
+albedo_color = Color(0.18, 0.42, 0.2, 1)
+roughness = 1.0
+
+[node name="Tree" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+mesh = SubResource("Trunk")
+surface_material_override/0 = SubResource("Bark")
+
+[node name="Leaves" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+mesh = SubResource("Leaves")
+surface_material_override/0 = SubResource("Green")

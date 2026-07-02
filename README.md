@@ -47,8 +47,8 @@ We build the game in stages. Each one is a real, playable step forward.
 |---|-----------|-------------------|--------|
 | 1 | **Your first dinosaur** — walk, run & jump around a world | Scenes, nodes, input, movement, cameras | ✅ Done |
 | 2 | **Make it look alive** — striding legs, swishing tail, breathing | Procedural animation, sine waves, pivots | ✅ Done |
-| 3 | A real world — hills, trees, water, an island | Terrain, level design | ⬜ Next |
-| 4 | Survival! — hunger & thirst bars, eating, drinking | Game state, UI, timers | ⬜ |
+| 3 | **A real world** — rolling hills, lakes, snow peaks & trees | Procedural terrain, noise, meshes | ✅ Done |
+| 4 | Survival! — hunger & thirst bars, eating, drinking | Game state, UI, timers | ⬜ Next |
 | 5 | Grow up — start small, grow into a giant | Variables, scaling, save data | ⬜ |
 | 6 | Other creatures — plant-eaters & hunters with simple AI | AI behavior, navigation | ⬜ |
 | 7 | Sounds & feel — footsteps, roars, music | Audio, polish | ⬜ |
@@ -64,6 +64,7 @@ Step-by-step guides live in the [`lessons/`](lessons/) folder. Start here:
 
 - **[Lesson 1 — Your First Dinosaur](lessons/01-your-first-dinosaur.md)**
 - **[Lesson 2 — Make It Look Alive](lessons/02-make-it-look-alive.md)**
+- **[Lesson 3 — A Real World](lessons/03-a-real-world.md)**
 
 Each lesson explains what we built, *why* it works, and gives you little
 challenges to try. The best way to learn is to **change a number, press Play,
@@ -81,12 +82,14 @@ RoadofTitans/
 ├── scenes/              ← the "things" in our game, saved as files
 │   ├── Main.tscn        ← the world: ground, sky, sun, camera, dinosaurs, HUD
 │   ├── Dinosaur.tscn    ← the player theropod (T-rex/raptor shape)
-│   └── Brachiosaurus.tscn ← the giant long-necked sauropod
+│   ├── Brachiosaurus.tscn ← the giant long-necked sauropod
+│   └── Tree.tscn        ← a simple tree (planted all over the world)
 ├── scripts/             ← the code that makes things move and think
 │   ├── Dinosaur.gd      ← steers a dinosaur with the keyboard (used by both)
 │   ├── DinoAnimator.gd  ← walk/idle animation for the theropod
 │   ├── BrachiosaurusAnimator.gd ← walk/idle animation for the sauropod
 │   ├── CharacterSwitcher.gd ← Tab to switch which dinosaur you control
+│   ├── Terrain.gd       ← builds the hills, lakes & trees from noise
 │   └── CameraRig.gd     ← the camera that smoothly follows your dinosaur
 ├── lessons/             ← the learning guides (read these!)
 └── tools/               ← the Godot engine + a script to download it

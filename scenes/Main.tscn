@@ -1,9 +1,11 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/CameraRig.gd" id="1_cam"]
 [ext_resource type="PackedScene" path="res://scenes/Dinosaur.tscn" id="2_dino"]
 [ext_resource type="PackedScene" path="res://scenes/Brachiosaurus.tscn" id="3_brachio"]
 [ext_resource type="Script" path="res://scripts/CharacterSwitcher.gd" id="4_switch"]
+[ext_resource type="Script" path="res://scripts/Terrain.gd" id="5_terrain"]
+[ext_resource type="PackedScene" path="res://scenes/Tree.tscn" id="6_tree"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
 sky_top_color = Color(0.39, 0.6, 0.95, 1)
@@ -18,17 +20,9 @@ sky_material = SubResource("SkyMat")
 background_mode = 2
 sky = SubResource("Sky")
 ambient_light_source = 3
+ambient_light_energy = 0.4
 tonemap_mode = 2
-
-[sub_resource type="BoxMesh" id="GroundMesh"]
-size = Vector3(500, 1, 500)
-
-[sub_resource type="StandardMaterial3D" id="GroundMat"]
-albedo_color = Color(0.33, 0.52, 0.26, 1)
-roughness = 1.0
-
-[sub_resource type="BoxShape3D" id="GroundShape"]
-size = Vector3(500, 1, 500)
+tonemap_exposure = 0.85
 
 [node name="Main" type="Node3D"]
 
@@ -39,22 +33,15 @@ environment = SubResource("Env")
 transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Ground" type="StaticBody3D" parent="."]
-
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-mesh = SubResource("GroundMesh")
-surface_material_override/0 = SubResource("GroundMat")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-shape = SubResource("GroundShape")
+[node name="Terrain" type="StaticBody3D" parent="."]
+script = ExtResource("5_terrain")
+tree_scene = ExtResource("6_tree")
 
 [node name="Dinosaur" parent="." instance=ExtResource("2_dino")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 0)
 
 [node name="Brachiosaurus" parent="." instance=ExtResource("3_brachio")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9, 0, -18)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22, 60, -22)
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 10)
@@ -65,7 +52,7 @@ script = ExtResource("1_cam")
 [node name="Label" type="Label" parent="HUD"]
 offset_left = 16.0
 offset_top = 12.0
-offset_right = 600.0
+offset_right = 620.0
 offset_bottom = 70.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
